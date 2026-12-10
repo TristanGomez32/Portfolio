@@ -212,6 +212,17 @@
                   "bottom_color":"#4d4d4d",
                   "bottom_text":"#ffffff",
                   "top_text":"rgb(255, 255, 255)"
+            },"ironman":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/ironman/",
+                  "albumName": "Iron man",
+                  "genre": "Trailer",
+                  "tracks":["ironman.mp3"],
+                  "titles":["Iron man"],
+                  "genres":["Trailer"],
+                  "track_durations":["01:41"],
+                  "top_color":"#0d232d",
+                  "bottom_color":"#173D4E",
+                  "bottom_text":"#ffffff",
+                  "top_text":"rgb(255, 255, 255)"
             }
             }
 }
