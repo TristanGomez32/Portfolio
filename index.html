@@ -5,6 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tristan Gomez – Portfolio</title>
+  <script>
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('defer-section-backgrounds');
+      document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('background-loaded');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '600px 0px' });
+        document.querySelectorAll('.section').forEach((section) => observer.observe(section));
+      });
+    }
+  </script>
   <link rel="icon" type="image/x-icon" href="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/favicon2.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="album_player.css">
@@ -18,12 +34,12 @@
 
         <div class="banner-video" id="top">
           <video autoplay muted loop playsinline preload="auto">
-            <source src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/vid/header-banner.mp4" type="video/mp4">
+            <source src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/vid/header-banner-720p.mp4" type="video/mp4">
           </video>
           <div class="video-overlay"></div>
           <div class="header-overlay">
 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/profile.png" alt="Photo de Tristan Gomez" class="profile-pic">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/profile.webp" alt="Photo de Tristan Gomez" class="profile-pic">
 
             <h1 class="page_title">Tristan Gomez</h1>
 
@@ -35,11 +51,11 @@
             <div class="logos_ecoles">
               
               <div class="school-pic">
-                <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+                <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
               </div>
 
               <div class="school-pic">
-                <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/Logo_ESMA_Artistique_blanc.png" alt="Logo ESMA" height="100%">
+                <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/Logo_ESMA_Artistique_blanc.webp" alt="Logo ESMA" height="100%">
               </div>
 
             </div>
@@ -120,7 +136,7 @@
       <div class="section bg-promesses">
 
           <div class="section-logo">
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/Logo_ESMA_Artistique_blanc.png" alt="Logo ESMA" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/Logo_ESMA_Artistique_blanc.webp" alt="Logo ESMA" height="100%">
           </div>
 
           <div class="text">
@@ -143,7 +159,7 @@
       <div class="section bg-tophit">
 
           <div class="section-logo">
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/Logo_ESMA_Artistique_blanc.png" alt="Logo ESMA" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/Logo_ESMA_Artistique_blanc.webp" alt="Logo ESMA" height="100%">
           </div>
 
           <div class="text">
@@ -176,7 +192,7 @@
       <div class="section bg-mysteryrock">
 
           <div class="section-logo">
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/Logo_ESMA_Artistique_blanc.png" alt="Logo ESMA" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/Logo_ESMA_Artistique_blanc.webp" alt="Logo ESMA" height="100%">
           </div>
 
           <div class="text">
@@ -199,7 +215,7 @@
       <div class="section bg-lesaintjean">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -222,7 +238,7 @@
       <div class="section bg-lefeuauxpoudres">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -269,7 +285,7 @@
       <div class="section bg-lepassager">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -313,7 +329,7 @@
       <div class="section bg-evanescence">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -347,7 +363,7 @@
       <div class="section bg-berceuse">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -371,7 +387,7 @@
       <div class="section bg-lit" style="position: relative;">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
           
           <div class="text">
@@ -397,7 +413,7 @@
       <div class="section bg-sunbed">
 
           <div class="section-logo">
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/Logo_ESMA_Artistique_blanc.png" alt="Logo ESMA" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/Logo_ESMA_Artistique_blanc.webp" alt="Logo ESMA" height="100%">
           </div>
 
           <div class="text">
@@ -430,7 +446,7 @@
       <div class="section bg-runlike">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -457,7 +473,7 @@
       <div class="section bg-prejudices">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -502,7 +518,7 @@
       <div class="section bg-litmo">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -527,7 +543,7 @@
             </p>
           </div>
           <div class="player">
-            <iframe class="youtube" src="https://www.youtube.com/embed/3Crj_huoDe0"></iframe>
+            <iframe loading="lazy" class="youtube" src="https://www.youtube.com/embed/3Crj_huoDe0"></iframe>
           </div>
       </div>
       -->
@@ -540,7 +556,7 @@
       <div class="section bg-ironman">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -569,7 +585,7 @@
        <div class="section bg-dromfit">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -593,7 +609,7 @@
         <div class="section bg-warehouse">
 
           <div class="section-logo" style="width: 130px;">
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/Logo_du_Warehouse.png" alt="Logo Warehouse" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/Logo_du_Warehouse.webp" alt="Logo Warehouse" height="100%">
           </div>
 
           <div class="text">
@@ -635,7 +651,7 @@
        <div class="section bg-publu">
 
           <div class="section-logo"> 
-            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/cinecreatis_blanc.png" alt="Logo Cinécréatis" height="100%">
+            <img src="https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/cinecreatis_blanc.webp" alt="Logo Cinécréatis" height="100%">
           </div>
 
           <div class="text">
@@ -684,7 +700,7 @@
             </p>
           </div>
           <div class="player">   
-            <iframe class="youtube" src="https://www.youtube.com/embed/NUrmUqnrEf4"></iframe>
+            <iframe loading="lazy" class="youtube" src="https://www.youtube.com/embed/NUrmUqnrEf4"></iframe>
           </div> 
         </div>
 
@@ -699,7 +715,7 @@
             </p>
           </div>
           <div class="player">
-            <iframe class="youtube" src="https://www.youtube.com/embed/4bocWq2PxJE"></iframe>
+            <iframe loading="lazy" class="youtube" src="https://www.youtube.com/embed/4bocWq2PxJE"></iframe>
           </div> 
         </div>
 
@@ -714,7 +730,7 @@
             </p>
           </div>
           <div class="player">   
-            <iframe class="youtube" src="https://www.youtube.com/embed/VHjJKGeKuUM"></iframe>
+            <iframe loading="lazy" class="youtube" src="https://www.youtube.com/embed/VHjJKGeKuUM"></iframe>
           </div> 
         </div>
 
@@ -727,7 +743,7 @@
             </p>
           </div>
           <div class="player">   
-            <iframe class="youtube" src="https://www.youtube.com/embed/aCZOot3TNxM"></iframe>
+            <iframe loading="lazy" class="youtube" src="https://www.youtube.com/embed/aCZOot3TNxM"></iframe>
           </div> 
         </div>
 
@@ -753,7 +769,7 @@
             </p>
           </div>
           <div class="player" style="height: 514px;">
-            <iframe src="https://www.tiktok.com/player/v1/7551839556341976342?autoplay=0" allow="fullscreen" style="width:100%;height:80%;" ></iframe>
+            <iframe loading="lazy" src="https://www.tiktok.com/player/v1/7551839556341976342?autoplay=0" allow="fullscreen" style="width:100%;height:80%;" ></iframe>
           </div> 
 
         </div>
@@ -774,7 +790,7 @@
             </p>
           </div>
           <div class="player" style="height: 514px;">     
-              <iframe src="https://www.tiktok.com/player/v1/7553599158758771990?autoplay=0" allow="fullscreen" style="width:100%;height:80%;"></iframe>
+              <iframe loading="lazy" src="https://www.tiktok.com/player/v1/7553599158758771990?autoplay=0" allow="fullscreen" style="width:100%;height:80%;"></iframe>
           </div> 
 
         </div>

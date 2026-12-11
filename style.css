@@ -33,7 +33,7 @@ h2{
 
 
 video {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/first_img_of_header_vid.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/first_img_of_header_vid.webp');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center top;
@@ -260,6 +260,10 @@ h1 {
     filter: blur(16px);
 }
 
+.defer-section-backgrounds .section:not(.background-loaded)::before {
+    background-image: none;
+}
+
 .section::after {
     content: "";
     position: absolute;
@@ -270,107 +274,107 @@ h1 {
 }
 
 .bg-ironman::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/ironman.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/ironman.webp');
 }
 
 .bg-promesses::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/promesses.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/promesses.webp');
 }
 
 .bg-tophit::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/tophit.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/tophit.webp');
 }
 
 .bg-mysteryrock::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/mysteryrock.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/mysteryrock.webp');
 }
 
 .bg-lefeuauxpoudres::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/lefeuauxpoudres.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/lefeuauxpoudres.webp');
 }
 
 .bg-lesaintjean::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/lesaintjean.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/lesaintjean.webp');
 }
 
 .bg-leserpent::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/leserpent.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/leserpent.webp');
 }
 
 .bg-prejudices::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/prejudices.jpg');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/prejudices.webp');
 }
 
 .bg-lepassager::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/lepassager.jpg');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/lepassager.webp');
 }
 
 .bg-evanescence::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/evanescence.jpg');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/evanescence.webp');
 }
 
 .bg-ensemble::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/ensemble.jpg');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/ensemble.webp');
 }
 
 .bg-berceuse::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/laberceuse.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/laberceuse.webp');
 }
 
 .bg-lit::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/le_lit_de_la_rivière.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/le_lit_de_la_rivière.webp');
 }
 
 .bg-sunbed::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/sunbed.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/sunbed.webp');
 }
 
 .bg-litmo::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/le_lit_de_la_rivière_making_of.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/le_lit_de_la_rivière_making_of.webp');
 }
 
 .bg-runlike::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/run_like_a_girl.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/run_like_a_girl.webp');
 }
 
 .bg-iledyeu::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/iledyeufalaise.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/iledyeufalaise.webp');
 }
 
 .bg-warehouse::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/warehousebackground.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/warehousebackground.webp');
 }
 
 .bg-publu::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/publu.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/publu.webp');
 }
 
 .bg-dromfit::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/dromfit.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/dromfit.webp');
 }
 
 .bg-moon::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/forallmankind.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/forallmankind.webp');
 }
 
 .bg-skid::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/skid.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/skid.webp');
 }
 
 .bg-dragons::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/romantic_flight.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/romantic_flight.webp');
 }
 
 .bg-colossus::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/main/img/colossus.png');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/colossus.webp');
 }
 
 .bg-severance::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/severance.webp');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/severance.webp');
 }
 
 .bg-brahms::before {
-    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/Johannes-Brahms-young.webp');
+    background-image: url('https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/img/optimized/Johannes-Brahms-young.webp');
 }
 
 .bg-ironman::after {
