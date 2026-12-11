@@ -16,7 +16,7 @@ function generateAlbumHTML(metadata,show_big_cover=true) {
   top_text = metadata["top_text"];
 
   const coverFolder = folderPath.replace('/refs/heads/main/', '/refs/heads/dev/');
-  const coverUrl = `${coverFolder}cover-small.webp`;
+  const coverUrl = metadata["cover"] || `${coverFolder}cover-small.webp`;
 
   const trackItemsHTML = tracks.map((track, index) => {
     const fileName = track.split('/').pop();
