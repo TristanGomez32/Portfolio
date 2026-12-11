@@ -223,6 +223,17 @@
                   "bottom_color":"#173D4E",
                   "bottom_text":"#ffffff",
                   "top_text":"rgb(255, 255, 255)"
+            },"warehouse":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/warehouse/",
+                  "albumName": "Le conseil",
+                  "genre": "Orchestral / Hybrid DnB",
+                  "tracks":["le_conseil.mp3","jeremy.mp3","on_avance.mp3","panthere.mp3","plein_les_bottes.mp3","pas_le_choix.mp3"],
+                  "titles":["Le conseil","Jérémy","On avance","Panthère","Plein les bottes","Pas le choix"],
+                  "genres":["Orchestral","Orchestral","Orchestral","Orchestral","Orchestral","Hybrid DnB"],
+                  "track_durations":["00:17","00:28","00:15","00:14","00:08","00:26"],
+                  "top_color":"#361B0A",
+                  "bottom_color":"#694028",
+                  "bottom_text":"#E4D0C4",
+                  "top_text":"#D4B09A"
             }
             }
 }
