@@ -212,6 +212,55 @@
                   "bottom_color":"#4d4d4d",
                   "bottom_text":"#ffffff",
                   "top_text":"rgb(255, 255, 255)"
+            },"ironman":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/ironman/",
+                  "albumName": "Iron man",
+                  "genre": "Trailer",
+                  "tracks":["ironman.mp3"],
+                  "titles":["Iron man"],
+                  "genres":["Trailer"],
+                  "track_durations":["01:41"],
+                  "top_color":"#0d232d",
+                  "bottom_color":"#173D4E",
+                  "bottom_text":"#ffffff",
+                  "top_text":"rgb(255, 255, 255)"
+            },"warehouse":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/warehouse/",
+                  "albumName": "Le conseil",
+                  "genre": "Orchestral / Hybrid DnB",
+                  "tracks":["le_conseil.mp3","jeremy.mp3","on_avance.mp3","panthere.mp3","plein_les_bottes.mp3","pas_le_choix.mp3"],
+                  "titles":["Le conseil","Jérémy","On avance","Panthère","Plein les bottes","Pas le choix"],
+                  "genres":["Orchestral","Orchestral","Orchestral","Orchestral","Orchestral","Hybrid DnB"],
+                  "track_durations":["00:17","00:28","00:15","00:14","00:08","00:26"],
+                  "top_color":"#361B0A",
+                  "bottom_color":"#694028",
+                  "bottom_text":"#E4D0C4",
+                  "top_text":"#D4B09A"
+            }
+            },
+            "arrangements":{
+              "severance":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/severance/",
+                  "cover":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/severance/cover-small.webp?v=1",
+                  "albumName":"Severance",
+                  "genre":"Orchestral",
+                  "tracks":["severance_full.mp3?v=1"],
+                  "titles":["Main theme"],
+                  "genres":["Orchestral"],
+                  "track_durations":["01:13"],
+                  "top_color":"#3c5143",
+                  "bottom_color":"#596f5b",
+                  "bottom_text":"#e0eadd",
+                  "top_text":"#e0eadd"
+            },"brahms":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/brahms/",
+                  "cover":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/brahms/cover-small.webp?v=1",
+                  "albumName":"Brahms",
+                  "genre":"Trailer music",
+                  "tracks":["brahms_waltz_full.mp3?v=2"],
+                  "titles":["Waltz (Op. 39)"],
+                  "genres":["Trailer music"],
+                  "track_durations":["01:00"],
+                  "top_color":"#4f3d31",
+                  "bottom_color":"#715744",
+                  "bottom_text":"#f0e2d2",
+                  "top_text":"#f0e2d2"
             }
             }
 }

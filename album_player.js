@@ -15,7 +15,8 @@ function generateAlbumHTML(metadata,show_big_cover=true) {
   bottom_text = metadata["bottom_text"];
   top_text = metadata["top_text"];
 
-  const coverUrl = `${folderPath}cover.jpg`;
+  const coverFolder = folderPath.replace('/refs/heads/main/', '/refs/heads/dev/');
+  const coverUrl = metadata["cover"] || `${coverFolder}cover-small.webp`;
 
   const trackItemsHTML = tracks.map((track, index) => {
     const fileName = track.split('/').pop();
@@ -46,7 +47,7 @@ function generateAlbumHTML(metadata,show_big_cover=true) {
 
   if (show_big_cover){
     html+= `<div class="album_subsection">
-              <img src="${coverUrl}" alt="Album cover" class="big-album-cover" style="object-fit: cover;">
+              <img src="${coverFolder}cover-824.webp" srcset="${coverFolder}cover-412.webp 412w, ${coverFolder}cover-824.webp 824w" sizes="(max-width: 432px) calc(100vw - 20px), 412px" alt="Album cover" class="big-album-cover" style="object-fit: cover;" loading="lazy" decoding="async">
             </div>
             `
   }
@@ -56,7 +57,7 @@ function generateAlbumHTML(metadata,show_big_cover=true) {
         <div class="album-player">
           <div class="album-header" style="background-color:${top_color}">
             <div class="album-header-top">
-              <img src="${coverUrl}" alt="Album cover" class="album-cover">
+              <img src="${coverUrl}" alt="Album cover" class="album-cover" loading="lazy" decoding="async">
               <div class="album-info">
                 <h2>${albumName}</h2>
                 <p style="color:${top_text}">${genre}</p>
@@ -74,7 +75,7 @@ function generateAlbumHTML(metadata,show_big_cover=true) {
               ${trackItemsHTML}
             </ul>
           </div>
-          <audio class="album-audio"></audio>
+          <audio class="album-audio" preload="none"></audio>
         </div>
       </div>
     </div>`;
@@ -162,6 +163,13 @@ function playTrack(track) {
     audio_list = document.querySelectorAll("audio");
     for (other_audio of audio_list){
       other_audio.pause();
+      if (other_audio !== audio && other_audio.classList.contains("album-audio")){
+        const previousTrack = other_audio.parentElement.querySelector('.track[data-playing="true"]');
+        if (previousTrack){
+          previousTrack.dataset.playing = "false";
+          previousTrack.querySelector(".track-number").innerHTML = make_play_symbol("white", false, false);
+        }
+      }
     }
 
     audio.play();
@@ -178,6 +186,12 @@ function updateTimecode(audio,timecode){
   durationStr = convert_timecode_to_string(audio.dataset.duration);
   currentTimeStr = convert_timecode_to_string(parseInt(audio.currentTime));
   timecode.innerHTML = currentTimeStr + " : " + durationStr;
+}
+
+function getAudioDuration(audio){
+  return Number.isFinite(audio.duration) && audio.duration > 0
+    ? audio.duration
+    : Number(audio.dataset.duration);
 }
 
 function updateSeekBar(progressPercent,seekBar,seekBarHandle){
@@ -261,7 +275,7 @@ function updateAudio(e,seekBarContainer){
   if (proportion == 1){
     playNextTrack(album);
   }else{
-    const newTime = proportion * audio.dataset.duration;
+    const newTime = proportion * getAudioDuration(audio);
     audio.currentTime = newTime;
   }
 
@@ -327,7 +341,7 @@ buildPlayers(PLAYERS_JSON_PATH).then(metadatas => {
 
   for (album of metadatas["albums"]){
     albumHTML = generateAlbumHTML(album);
-    document.querySelectorAll(".albums")[0].innerHTML += albumHTML;
+    document.querySelectorAll(".albums")[0].insertAdjacentHTML("beforeend", albumHTML);
   }
 
   const content_types = Object.keys(metadatas)
@@ -342,7 +356,7 @@ buildPlayers(PLAYERS_JSON_PATH).then(metadatas => {
 
       for (content of contents){
         albumHTML = generateAlbumHTML(metadatas[content_type][content],show_big_cover=false); 
-        document.getElementById(content+"_player").innerHTML += albumHTML;
+        document.getElementById(content+"_player").insertAdjacentHTML("beforeend", albumHTML);
 
       }
 
@@ -442,16 +456,14 @@ buildPlayers(PLAYERS_JSON_PATH).then(metadatas => {
       seekBar = seekbarContainer.querySelectorAll(".seekbar")[0];
       seekBarHandle = seekbarContainer.querySelectorAll(".seekbar-handle")[0];
 
-      const progressPercent = (audio.currentTime / audio.dataset.duration) * 100;
+      const progressPercent = (audio.currentTime / getAudioDuration(audio)) * 100;
   
       updateSeekBar(progressPercent,seekBar,seekBarHandle,audio);
 
-      album = audio.parentElement;
+    });
 
-      if (progressPercent>=99.9){
-        playNextTrack(album);
-      }
-      
+    audio.addEventListener('ended', (e) => {
+      playNextTrack(e.target.parentElement);
     });
 
     function setSeekBarToUpdateMode(e){
@@ -515,11 +527,14 @@ buildPlayers(PLAYERS_JSON_PATH).then(metadatas => {
   for (album of albums){
 
     tracks = album.querySelectorAll(".track-list li");
-    tracks[0].click();
-    tracks[0].click();
-
     timecode = album.querySelectorAll(".timecode")[0];
     audio = album.querySelectorAll("audio")[0];
+    const firstTrack = tracks[0];
+    const durationParts = firstTrack.querySelector(".track-duration").textContent.split(":");
+    audio.src = firstTrack.getAttribute("data-src");
+    audio.dataset.duration = 60 * parseInt(durationParts[0], 10) + parseInt(durationParts[1], 10);
+    firstTrack.classList.add("active-track");
+    firstTrack.querySelector(".track-number").innerHTML = make_play_symbol("white", false, false);
 
     updateTimecode(audio,timecode);
 
