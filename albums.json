@@ -235,5 +235,30 @@
                   "bottom_text":"#E4D0C4",
                   "top_text":"#D4B09A"
             }
+            },
+            "arrangements":{
+              "severance":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/severance/",
+                  "albumName":"Severance",
+                  "genre":"Spy movie theme",
+                  "tracks":["severance_full.mp3"],
+                  "titles":["Main theme"],
+                  "genres":["Spy movie theme"],
+                  "track_durations":["01:13"],
+                  "top_color":"#3c5143",
+                  "bottom_color":"#596f5b",
+                  "bottom_text":"#e0eadd",
+                  "top_text":"#e0eadd"
+            },"brahms":{"folder":"https://media.githubusercontent.com/media/TristanGomez32/Portfolio/refs/heads/dev/albums/brahms/",
+                  "albumName":"Brahms",
+                  "genre":"Trailer music",
+                  "tracks":["brahms_waltz_full.mp3"],
+                  "titles":["Waltz (Op. 39)"],
+                  "genres":["Trailer music"],
+                  "track_durations":["01:02"],
+                  "top_color":"#4f3d31",
+                  "bottom_color":"#715744",
+                  "bottom_text":"#f0e2d2",
+                  "top_text":"#f0e2d2"
+            }
             }
 }

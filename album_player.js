@@ -163,6 +163,13 @@ function playTrack(track) {
     audio_list = document.querySelectorAll("audio");
     for (other_audio of audio_list){
       other_audio.pause();
+      if (other_audio !== audio && other_audio.classList.contains("album-audio")){
+        const previousTrack = other_audio.parentElement.querySelector('.track[data-playing="true"]');
+        if (previousTrack){
+          previousTrack.dataset.playing = "false";
+          previousTrack.querySelector(".track-number").innerHTML = make_play_symbol("white", false, false);
+        }
+      }
     }
 
     audio.play();
@@ -179,6 +186,12 @@ function updateTimecode(audio,timecode){
   durationStr = convert_timecode_to_string(audio.dataset.duration);
   currentTimeStr = convert_timecode_to_string(parseInt(audio.currentTime));
   timecode.innerHTML = currentTimeStr + " : " + durationStr;
+}
+
+function getAudioDuration(audio){
+  return Number.isFinite(audio.duration) && audio.duration > 0
+    ? audio.duration
+    : Number(audio.dataset.duration);
 }
 
 function updateSeekBar(progressPercent,seekBar,seekBarHandle){
@@ -262,7 +275,7 @@ function updateAudio(e,seekBarContainer){
   if (proportion == 1){
     playNextTrack(album);
   }else{
-    const newTime = proportion * audio.dataset.duration;
+    const newTime = proportion * getAudioDuration(audio);
     audio.currentTime = newTime;
   }
 
@@ -443,16 +456,14 @@ buildPlayers(PLAYERS_JSON_PATH).then(metadatas => {
       seekBar = seekbarContainer.querySelectorAll(".seekbar")[0];
       seekBarHandle = seekbarContainer.querySelectorAll(".seekbar-handle")[0];
 
-      const progressPercent = (audio.currentTime / audio.dataset.duration) * 100;
+      const progressPercent = (audio.currentTime / getAudioDuration(audio)) * 100;
   
       updateSeekBar(progressPercent,seekBar,seekBarHandle,audio);
 
-      album = audio.parentElement;
+    });
 
-      if (progressPercent>=99.9){
-        playNextTrack(album);
-      }
-      
+    audio.addEventListener('ended', (e) => {
+      playNextTrack(e.target.parentElement);
     });
 
     function setSeekBarToUpdateMode(e){
